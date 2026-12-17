@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O(hints) Options</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        max-width: 680px;
+        line-height: 1.5;
+      }
+      .notice {
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #d97706;
+        background: rgba(245, 158, 11, 0.12);
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+      .card {
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 22px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="url"] {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        font-size: 14px;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button.primary {
+        background: #4f46e5;
+        color: #fff;
+        border-color: #4f46e5;
+      }
+      .status {
+        margin-top: 8px;
+        font-size: 13px;
+        min-height: 18px;
+      }
+      .site-list {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+      }
+      .site-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+      }
+      .site-item:last-child {
+        border-bottom: none;
+      }
+      .muted {
+        opacity: 0.75;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>O(hints) Settings</h1>
+    <div class="notice">
+      <strong>Practice Use Only:</strong> O(hints) is designed strictly for solo practice and learning.
+      Do <strong>not</strong> use O(hints) during live coding contests, rated rounds, or interviews.
+    </div>
+
+    <div class="card">
+      <h2>Backend Server</h2>
+      <div class="row">
+        <input id="backend-url" type="url" placeholder="http://localhost:8000" />
+        <button id="save-url" class="primary" type="button">Save</button>
+        <button id="test-health" type="button">Test /health</button>
+      </div>
+      <div id="health-status" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Hint Context</h2>
+      <label class="row">
+        <input id="send-user-code" type="checkbox" />
+        <span>Send my current code to improve hints (default OFF; skips shared hint cache)</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Enabled Sites (Custom)</h2>
+      <p class="muted">
+        Known coding platforms are enabled automatically. Sites you add via the toolbar icon appear below.
+      </p>
+      <ul id="enabled-sites" class="site-list"></ul>
+    </div>
+
+    <script type="module" src="/src/options/index.ts"></script>
+  </body>
+</html>

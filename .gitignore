@@ -1,0 +1,14 @@
+# Python / Backend
+backend/.venv/
+backend/.env
+backend/data/
+backend/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Extension
+extension/node_modules/
+extension/dist/
+
+# Eval outputs (keep problems.json & run_eval.py)
+eval/results.json
